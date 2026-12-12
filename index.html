@@ -1,1 +1,1276 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKU Image Taxonomy and DAM Automation - Product Content Operations Portfolio Case Study">
+  <title>Project 03 | SKU Image Taxonomy & DAM Automation</title>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --dark: #172033;
+      --text: #475569;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(25px, 4vw, 34px);
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero {
+      padding: 100px 0 75px;
+      background: var(--surface);
+    }
+
+    .hero-description {
+      max-width: 760px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 30px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1.3;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Workflow diagrams */
+
+    .workflow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+
+    .workflow-step {
+      flex: 1 1 130px;
+      min-width: 125px;
+      padding: 18px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      background: var(--surface);
+    }
+
+    .workflow-step strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .workflow-step span {
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .workflow-arrow {
+      align-self: center;
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .highlight {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+    }
+
+    .success {
+      background: var(--success-light);
+      border-color: #bbf7d0;
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .process-item {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .process-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Taxonomy */
+
+    .taxonomy {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+
+    .folder-root {
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .folder {
+      padding: 7px 0 7px 25px;
+      border-left: 1px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .folder-child {
+      padding-left: 55px;
+      font-size: 13px;
+    }
+
+    .folder-icon {
+      color: #d69e2e;
+      margin-right: 8px;
+    }
+
+    /* Tables */
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 25px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 500px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--dark);
+      font-size: 13px;
+      padding: 15px;
+    }
+
+    td {
+      padding: 14px 15px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Architecture */
+
+    .architecture {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .architecture-column {
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .architecture-column h3 {
+      color: var(--primary);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .architecture-node {
+      padding: 13px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .architecture-node:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Impact */
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .comparison-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .comparison-card.before {
+      background: #fffaf0;
+      border-color: #fed7aa;
+    }
+
+    .comparison-card.after {
+      background: var(--success-light);
+      border-color: #bbf7d0;
+    }
+
+    .comparison-time {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 15px 0;
+    }
+
+    .before .comparison-time {
+      color: #c2410c;
+    }
+
+    .after .comparison-time {
+      color: var(--success);
+    }
+
+    .progress {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 20px 0 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 75%;
+      background: var(--success);
+      border-radius: 20px;
+    }
+
+    .impact-note {
+      padding: 22px;
+      margin-top: 25px;
+      background: var(--primary-light);
+      border-radius: 10px;
+      color: var(--dark);
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 48px 0;
+      }
+
+      .hero {
+        padding: 65px 0 50px;
+      }
+
+      .grid,
+      .grid-3,
+      .process-list,
+      .architecture,
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow {
+        flex-direction: column;
+      }
+
+      .workflow-step {
+        width: 100%;
+      }
+
+      .workflow-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PROJECT HEADER -->
+  <header class="hero">
+    <div class="container">
+      <div class="section-number">Portfolio / Project 03</div>
+
+      <h1>SKU Image Taxonomy<br>& DAM Automation</h1>
+
+      <p class="hero-description">
+        A Product Content Operations project focused on standardizing
+        product images, automating taxonomy-based asset classification,
+        and streamlining SKU-to-image mapping within a Digital Asset
+        Management (DAM) system.
+      </p>
+
+      <div class="tag-list">
+        <span class="tag">Product Content</span>
+        <span class="tag">Content Taxonomy</span>
+        <span class="tag">PowerShell Automation</span>
+        <span class="tag">Data Management</span>
+        <span class="tag">Digital Asset Management</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 PROJECT OVERVIEW -->
+    <section id="overview">
+      <div class="container">
+        <div class="section-number">01 / Project Overview</div>
+        <h2>Project Background</h2>
+
+        <p>
+          The existing product image management process involved
+          manually processing, organizing, and mapping a large volume
+          of product images. This created repetitive workloads and
+          increased the risk of inconsistent image formats and
+          incorrect asset categorization.
+        </p>
+
+        <p>
+          The objective was to establish a standardized image workflow
+          and implement a PowerShell-based automation process to
+          organize product assets according to the existing taxonomy
+          structure and Excel/CSV mapping data.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Business Challenge</h3>
+            <p>
+              Managing unstructured product images required multiple
+              manual steps, from image preparation and folder
+              organization to SKU and Store mapping.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Project Objective</h3>
+            <p>
+              Improve operational efficiency by standardizing product
+              images, automating file classification, and organizing
+              assets for the Media DAM system.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="metric">
+            <strong>1,000</strong>
+            <span>Product images processed</span>
+          </div>
+
+          <div class="metric">
+            <strong>75%</strong>
+            <span>Processing time reduction</span>
+          </div>
+
+          <div class="metric">
+            <strong>4x</strong>
+            <span>Processing speed improvement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 BUSINESS WORKFLOW -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-number">02 / Business Workflow</div>
+        <h2>End-to-End Process</h2>
+
+        <p>
+          The workflow transforms unstructured source images into
+          standardized, taxonomy-organized assets ready for SKU
+          mapping and management in the Media DAM system.
+        </p>
+
+        <div class="workflow">
+          <div class="workflow-step">
+            <strong>01. Input</strong>
+            <span>Raw product images</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step">
+            <strong>02. Standardization</strong>
+            <span>Resize and remove background</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step">
+            <strong>03. Data Preparation</strong>
+            <span>Excel / CSV mapping</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step highlight">
+            <strong>04. Automation</strong>
+            <span>PowerShell classification</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step">
+            <strong>05. Organization</strong>
+            <span>Taxonomy-based folders</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step success">
+            <strong>06. DAM Mapping</strong>
+            <span>SKU-to-image mapping</span>
+          </div>
+        </div>
+
+        <h3>Process Breakdown</h3>
+
+        <div class="process-list">
+          <div class="process-item">
+            <div class="process-number">01</div>
+            <div>
+              <h3>Image Input</h3>
+              <p>
+                Collect raw product images from the source folder.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">02</div>
+            <div>
+              <h3>Image Standardization</h3>
+              <p>
+                Resize images, remove backgrounds, and align
+                products according to the required specifications.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">03</div>
+            <div>
+              <h3>Data Preparation</h3>
+              <p>
+                Prepare Excel/CSV mapping data containing Category,
+                SKU, and Store information.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">04</div>
+            <div>
+              <h3>Automated Classification</h3>
+              <p>
+                Use PowerShell to process mapping data and organize
+                image files into the corresponding taxonomy folders.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">05</div>
+            <div>
+              <h3>SKU Mapping</h3>
+              <p>
+                Prepare and associate product images with their
+                corresponding SKU and Store information.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">06</div>
+            <div>
+              <h3>DAM Verification</h3>
+              <p>
+                Review asset previews and verify the organized
+                product images within the Media DAM system.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CONTENT TAXONOMY -->
+    <section id="taxonomy">
+      <div class="container">
+        <div class="section-number">03 / Content Taxonomy</div>
+        <h2>Hierarchical Product Classification</h2>
+
+        <p>
+          The taxonomy structure organizes product assets into
+          hierarchical categories and subcategories. This provides
+          a consistent folder structure for product image storage,
+          retrieval, and management.
+        </p>
+
+        <div class="taxonomy">
+          <div class="folder-root">
+            📁 PRD — Product Assets
+          </div>
+
+          <div class="folder">📁 11-LADIES</div>
+          <div class="folder">📁 12-MEN</div>
+          <div class="folder">📁 13-KIDS</div>
+          <div class="folder">📁 14-BEAUTY</div>
+
+          <div class="folder">📁 21-GROCERY</div>
+
+          <div class="folder folder-child">
+            📁 201-CONFECTIONERY_SNACK_SEASONAL
+          </div>
+
+          <div class="folder folder-child">
+            📁 202-SEASONING_MATERIAL_IMPORTED_FOOD
+          </div>
+
+          <div class="folder folder-child">
+            📁 203-BEVERAGE_LIQUOR
+          </div>
+
+          <div class="folder">📁 22-NONFOODS_HBC</div>
+          <div class="folder">📁 23-DAILY_DAIRY</div>
+          <div class="folder">📁 24-SEAFOOD</div>
+          <div class="folder">📁 25-DELICA</div>
+          <div class="folder">📁 26-MEAT</div>
+          <div class="folder">📁 27-PRODUCE</div>
+          <div class="folder">📁 31-HOME_FASHION</div>
+          <div class="folder">📁 32-HOUSEHOLD</div>
+          <div class="folder">📁 33-ELECTRICAL</div>
+          <div class="folder">📁 34-MULTIMEDIA</div>
+          <div class="folder">📁 35-STATIONERY</div>
+          <div class="folder">📁 36-SPORTS</div>
+          <div class="folder">📁 37-DIY</div>
+          <div class="folder">📁 38-HOME_COORDY</div>
+          <div class="folder">📁 41-OTHERS</div>
+        </div>
+
+        <h3 style="margin-top:30px;">Taxonomy Business Logic</h3>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Purpose</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Level 1</td>
+                <td>Main product category</td>
+                <td>21-GROCERY</td>
+              </tr>
+
+              <tr>
+                <td>Level 2</td>
+                <td>Product subcategory</td>
+                <td>201-CONFECTIONERY</td>
+              </tr>
+
+              <tr>
+                <td>Level 3</td>
+                <td>Individual product asset</td>
+                <td>Product image file</td>
+              </tr>
+
+              <tr>
+                <td>Mapping</td>
+                <td>Business identifiers</td>
+                <td>Category / SKU / Store</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="impact-note">
+          <strong>Business Value</strong>
+          <p>
+            A structured taxonomy improves asset discoverability,
+            maintains content consistency, and supports scalable
+            product image management across multiple categories.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DATA MAPPING -->
+    <section id="data-mapping">
+      <div class="container">
+        <div class="section-number">04 / Data Mapping</div>
+        <h2>Excel / CSV-Based SKU Mapping</h2>
+
+        <p>
+          The mapping dataset provides the business identifiers
+          required to organize product images and associate them
+          with the corresponding product category and store.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>CATEGORY</th>
+                <th>SKU</th>
+                <th>STORE</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>116003</td>
+                <td>10987568</td>
+                <td>1001</td>
+              </tr>
+
+              <tr>
+                <td>116003</td>
+                <td>10987568</td>
+                <td>1002</td>
+              </tr>
+
+              <tr>
+                <td>116003</td>
+                <td>10987568</td>
+                <td>1003</td>
+              </tr>
+
+              <tr>
+                <td>116003</td>
+                <td>10987568</td>
+                <td>1004</td>
+              </tr>
+
+              <tr>
+                <td>116003</td>
+                <td>09678675</td>
+                <td>1001</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>CATEGORY</h3>
+            <p>
+              Identifies the product category associated with
+              the corresponding taxonomy structure.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>SKU</h3>
+            <p>
+              Serves as the unique product identifier used to
+              associate images with product records.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>STORE</h3>
+            <p>
+              Identifies the store associated with the product
+              mapping record.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Mapping Logic</h3>
+            <p>
+              Uses structured mapping data to support product
+              image identification and asset organization.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:35px;">Data Mapping Workflow</h3>
+
+        <div class="workflow">
+          <div class="workflow-step">
+            <strong>CSV Dataset</strong>
+            <span>Category / SKU / Store</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step">
+            <strong>Data Parsing</strong>
+            <span>Read mapping records</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step highlight">
+            <strong>PowerShell</strong>
+            <span>Apply classification logic</span>
+          </div>
+
+          <div class="workflow-arrow">→</div>
+
+          <div class="workflow-step success">
+            <strong>Asset Mapping</strong>
+            <span>Organized product assets</span>
+          </div>
+        </div>
+
+        <h3>Key Business Rules</h3>
+
+        <ul>
+          <li>
+            Each product image should be associated with the
+            correct SKU.
+          </li>
+          <li>
+            Each category should follow the predefined taxonomy
+            structure.
+          </li>
+          <li>
+            Store identifiers must be preserved from the source
+            mapping dataset.
+          </li>
+          <li>
+            A SKU may have multiple Store mapping records.
+          </li>
+          <li>
+            Missing images and unmatched category records should
+            be identified during validation.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 SYSTEM ARCHITECTURE -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-number">05 / System Architecture</div>
+        <h2>Solution Architecture</h2>
+
+        <p>
+          The solution consists of three logical layers:
+          Input, Processing, and Output. Each layer contributes
+          to the transformation of raw product images into
+          organized and mapped digital assets.
+        </p>
+
+        <div class="architecture">
+
+          <div class="architecture-column">
+            <h3>01. Input Layer</h3>
+
+            <div class="architecture-node">
+              Raw Product Images
+            </div>
+
+            <div class="architecture-node">
+              Excel / CSV Dataset
+            </div>
+
+            <div class="architecture-node">
+              Existing Taxonomy Structure
+            </div>
+          </div>
+
+          <div class="architecture-column">
+            <h3>02. Processing Layer</h3>
+
+            <div class="architecture-node">
+              Image Standardization
+            </div>
+
+            <div class="architecture-node">
+              CSV Data Parsing
+            </div>
+
+            <div class="architecture-node">
+              PowerShell Automation
+            </div>
+
+            <div class="architecture-node">
+              Category / SKU Classification
+            </div>
+          </div>
+
+          <div class="architecture-column">
+            <h3>03. Output Layer</h3>
+
+            <div class="architecture-node">
+              Standardized PNG Assets
+            </div>
+
+            <div class="architecture-node">
+              Taxonomy-Based Folders
+            </div>
+
+            <div class="architecture-node">
+              SKU-to-Image Mapping
+            </div>
+
+            <div class="architecture-node">
+              Media / DAM System
+            </div>
+          </div>
+
+        </div>
+
+        <div class="impact-note">
+          <strong>System Objective</strong>
+          <p>
+            Establish a structured and repeatable workflow that
+            connects product image preparation, taxonomy-based
+            classification, and SKU mapping to improve digital
+            asset management operations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 BUSINESS IMPACT -->
+    <section id="business-impact">
+      <div class="container">
+        <div class="section-number">06 / Business Impact</div>
+        <h2>Before & After Automation</h2>
+
+        <p>
+          The automation workflow significantly reduced the
+          operational time required to process and organize
+          1,000 product images.
+        </p>
+
+        <div class="comparison">
+
+          <div class="comparison-card before">
+            <span class="tag">BEFORE</span>
+
+            <div class="comparison-time">8 Hours</div>
+
+            <h3>Manual Workflow</h3>
+
+            <ul>
+              <li>Manual image preparation.</li>
+              <li>Manual folder classification.</li>
+              <li>Manual SKU and Store mapping.</li>
+              <li>Repetitive file organization.</li>
+            </ul>
+
+            <p style="margin-top:15px;">
+              Processing capacity: 1,000 images per batch.
+            </p>
+          </div>
+
+          <div class="comparison-card after">
+            <span class="tag">AFTER</span>
+
+            <div class="comparison-time">2 Hours</div>
+
+            <h3>Optimized Workflow</h3>
+
+            <ul>
+              <li>Standardized image specifications.</li>
+              <li>CSV-driven data processing.</li>
+              <li>PowerShell-based classification.</li>
+              <li>Structured taxonomy organization.</li>
+            </ul>
+
+            <p style="margin-top:15px;">
+              Processing capacity: 1,000 images per batch.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:25px;">
+          <h3>Processing Time Reduction</h3>
+
+          <div style="display:flex; justify-content:space-between;">
+            <span>Time saved per batch</span>
+            <strong style="color:var(--success);">6 Hours</strong>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px;color:var(--muted);">
+              Original processing time
+            </span>
+
+            <strong style="color:var(--success);">
+              75% Reduction
+            </strong>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="metric">
+            <strong>1,000</strong>
+            <span>Images processed</span>
+          </div>
+
+          <div class="metric">
+            <strong>6h</strong>
+            <span>Time saved per batch</span>
+          </div>
+
+          <div class="metric">
+            <strong>4x</strong>
+            <span>Faster processing</span>
+          </div>
+        </div>
+
+        <p style="margin-top:25px;">
+          <strong>Key Achievement:</strong>
+          Reduced processing time by 75% through structured
+          content taxonomy and PowerShell-based file
+          classification automation.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 BUSINESS ANALYSIS -->
+    <section id="business-analysis">
+      <div class="container">
+        <div class="section-number">07 / Business Analysis</div>
+        <h2>Business Requirements & System Analysis</h2>
+
+        <p>
+          From a business analysis perspective, the project
+          addresses operational inefficiencies by defining
+          structured inputs, processing requirements, business
+          rules, and measurable outputs.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>BA Perspective</th>
+                <th>Business Analysis</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Business Problem</td>
+                <td>
+                  Manual product image management was
+                  time-consuming and repetitive.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Business Requirement</td>
+                <td>
+                  Standardize images and organize assets
+                  according to the existing taxonomy.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Functional Requirement</td>
+                <td>
+                  Read CSV data, identify Category, SKU,
+                  and Store, and classify assets.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Business Rules</td>
+                <td>
+                  Follow image specifications and the
+                  predefined taxonomy hierarchy.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Input Data</td>
+                <td>
+                  Raw images, CSV mapping data,
+                  and taxonomy structure.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Processing Logic</td>
+                <td>
+                  Image standardization, data parsing,
+                  and automated file classification.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Expected Output</td>
+                <td>
+                  Standardized PNG assets, organized
+                  folders, and SKU-to-image mapping.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Success Metrics</td>
+                <td>
+                  Processing time reduced from 8 hours
+                  to 2 hours per 1,000-image batch.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:35px;">
+          Recommended System Improvements
+        </h3>
+
+        <p>
+          The following enhancements could further improve
+          process reliability and scalability:
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>01. Image Validation</h3>
+            <p>
+              Validate image dimensions, PNG format,
+              background transparency, and file naming.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>02. Duplicate Detection</h3>
+            <p>
+              Identify duplicate image files to prevent
+              redundant asset storage.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>03. Missing Asset Report</h3>
+            <p>
+              Generate reports for SKUs that do not have
+              corresponding product images.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>04. Mapping Validation</h3>
+            <p>
+              Identify unmatched SKU, Category, or
+              Store records in the mapping dataset.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>05. Exception Handling</h3>
+            <p>
+              Record files that cannot be classified
+              automatically for manual review.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>06. Audit Log</h3>
+            <p>
+              Track processing results, successful
+              operations, and failed records.
+            </p>
+          </div>
+        </div>
+
+        <div class="impact-note">
+          <strong>Overall Business Value</strong>
+
+          <p>
+            This project demonstrates how Product Content
+            operations can be optimized through structured
+            taxonomy, data-driven mapping, and process
+            automation. It creates a more consistent,
+            manageable, and scalable approach to digital
+            asset management.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Project 03 — SKU Image Taxonomy & DAM Automation
+      <br>
+      Product Content Operations Portfolio
+    </div>
+  </footer>
+
+</body>
+</html>
+
